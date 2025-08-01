@@ -6,26 +6,41 @@
 - [ ] Domain `zerroo.in` configured to point to your GCP project
 - [ ] Application files ready in `/home/alagendran/Downloads/zerroo/`
 
-## 🚀 Quick Deployment (5 minutes)
+## 🚀 Quick Deployment Options
 
-### Step 1: Set your GCP project
+### Option 1: f1-micro Deployment (FREE TIER - Recommended for testing)
 ```bash
 export PROJECT_ID="your-gcp-project-id"
-gcloud config set project $PROJECT_ID
+cd /home/alagendran/Downloads/zerroo
+./deploy-f1micro.sh
 ```
 
-### Step 2: Run automated deployment
+**f1-micro Benefits:**
+- ✅ **FREE** - Qualifies for Google Cloud Free Tier
+- ✅ Cost: $0-5/month (within free tier limits)
+- ✅ Perfect for testing and low-traffic production
+- ✅ Single VM deployment (all-in-one)
+- ⚠️ Limited: 0.6GB RAM, shared vCPU
+
+### Option 2: Standard Deployment (Production scale)
 ```bash
+export PROJECT_ID="your-gcp-project-id"
 cd /home/alagendran/Downloads/zerroo
 ./deploy-gcp.sh
 ```
 
-This script will:
-- Create VM instances for database and application
+**Standard Benefits:**
+- ✅ Separate database and application servers
+- ✅ Better performance (2 vCPUs, 8GB RAM each)
+- ✅ Suitable for production workloads
+- 💰 Cost: ~$100-150/month
+
+Both scripts will:
+- Create VM instances with optimal configuration
 - Configure firewall rules
 - Install required software
 - Deploy the application
-- Setup nginx with SSL
+- Setup nginx with security headers
 
 ### Step 3: Update DNS (while deployment runs)
 Point your domain to the external IP that will be displayed:
@@ -33,6 +48,22 @@ Point your domain to the external IP that will be displayed:
 A record: zerroo.in -> EXTERNAL_IP_FROM_SCRIPT
 A record: www.zerroo.in -> EXTERNAL_IP_FROM_SCRIPT
 ```
+
+## 🎯 Which Option to Choose?
+
+### Choose f1-micro if:
+- 👨‍💻 You're testing or developing
+- 💰 You want to minimize costs (FREE tier)
+- 📊 Expected users: < 50 concurrent
+- 🗄️ Database size: < 500MB
+- ⏱️ Response time: 2-5 seconds is acceptable
+
+### Choose Standard if:
+- 🏢 You're running production workloads
+- 📈 Expected users: > 50 concurrent
+- 🗄️ Database size: > 1GB
+- ⚡ Need faster response times (< 2 seconds)
+- 🔄 Need high availability
 
 ## 🔧 Manual Setup (if you prefer control)
 
